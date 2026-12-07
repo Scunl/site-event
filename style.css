@@ -1,137 +1,355 @@
+
+/* =====================================
+   CONFIGURATION GENERALE
+===================================== */
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #121212;
-    color: #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-    flex-direction: column;
-    padding: 10px;
-    font-size: 14px; /* Réduction de la taille de la police par défaut */
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #111318;
+    color: #eeeeee;
+    line-height: 1.6;
 }
 
 header {
     text-align: center;
-    margin-bottom: 20px;
+    padding: 35px 20px;
+    background: #1c2029;
+    border-bottom: 2px solid #a83232;
 }
 
-h1 {
-    color: #ffcc00;
-    font-size: 24px; /* Réduire légèrement le titre */
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #f0eeee;
 }
+
+header p {
+    color: #a9a9a9;
+    margin-bottom: 0;
+}
+
+main {
+    width: min(1100px, 92%);
+    margin: 35px auto;
+}
+
+/* =====================================
+   FILTRES
+===================================== */
 
 .filter-section {
-    background-color: #222;
-    padding: 15px; /* Réduire légèrement le padding */
-    border-radius: 5px;
-    margin-bottom: 20px;
-    width: 100%;
-    max-width: 600px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    overflow-y: auto;
-    max-height: 50vh;
+    background: #1c2029;
+    border: 1px solid #303642;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
 }
 
-label {
-    display: block;
-    margin-bottom: 8px; /* Espacement réduit */
-    font-size: 14px; /* Taille de police plus petite pour les labels */
+.filter-section h2 {
+    margin-top: 0;
+    color: #e6e6e6;
+}
+
+#filter-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+#filter-form label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    background: #262b36;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#filter-form label:hover {
+    background: #343b49;
+}
+
+#filter-form input {
+    accent-color: #b83232;
+    cursor: pointer;
 }
 
 button {
-    margin-top: 10px;
-    padding: 8px 16px; /* Réduction de la taille du bouton */
-    background-color: #ffcc00;
     border: none;
-    color: #000;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
-    width: 100%;
-    text-align: center;
+    transition: 0.2s;
 }
 
-button:hover {
-    background-color: #ffaa00;
+#apply-filters {
+    margin-top: 20px;
+    background: #a83232;
+    color: white;
 }
+
+#apply-filters:hover {
+    background: #c54141;
+}
+
+/* =====================================
+   CATALOGUE
+===================================== */
 
 .catalogue {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 100%;
-    max-width: 600px;
-    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    align-items: start;
 }
 
-ul {
-    list-style-type: none;
+.monster-list-container,
+.details {
+    background: #1c2029;
+    border: 1px solid #303642;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.monster-list-container h2,
+.details h2 {
+    margin-top: 0;
+}
+
+#monstre-list {
+    list-style: none;
     padding: 0;
+    margin: 0;
 }
 
-li {
-    background-color: #333333;
-    padding: 12px; /* Réduction du padding */
-    margin: 8px 0; /* Réduction de l'espacement */
-    border-radius: 5px;
+#monstre-list li {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background: #292f3b;
+    border-left: 3px solid #a83232;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: 0.2s;
 }
 
-li:hover {
-    background-color: #ffcc00;
-    color: #000;
+#monstre-list li:hover,
+#monstre-list li:focus {
+    background: #3a3038;
+    outline: 2px solid #a83232;
 }
 
 .details {
-    width: 100%;
-    background-color: #222;
-    padding: 15px; /* Réduire légèrement le padding */
-    border-radius: 5px;
-    margin-top: 20px;
+    min-height: 260px;
 }
 
 .details h2 {
-    margin-bottom: 10px;
-    font-size: 18px; /* Réduire la taille du titre dans les détails */
+    color: #e65c5c;
 }
 
-.details p {
-    line-height: 1.4;
-    font-size: 14px; /* Réduire la taille du texte dans les détails */
+.details h3 {
+    color: #d3a0a0;
 }
 
-/* Styles pour les petits écrans (ex : téléphones) */
-@media (max-width: 768px) {
-    body {
-        font-size: 12px; /* Réduction de la taille de la police sur petits écrans */
+.details li {
+    margin-bottom: 7px;
+}
+
+.launch-game-button {
+    margin-top: 15px;
+    background: #7136a8;
+    color: white;
+}
+
+.launch-game-button:hover {
+    background: #894ac5;
+}
+
+.launch-game-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   MINI-JEU
+===================================== */
+
+.mini-game-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #1c2029;
+    border: 1px solid #7136a8;
+    border-radius: 12px;
+}
+
+.mini-game-section[hidden] {
+    display: none;
+}
+
+.mini-game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.mini-game-header h2 {
+    margin: 5px 0;
+    color: #c28aff;
+}
+
+.mini-game-header p {
+    margin: 0;
+    color: #aaa;
+}
+
+.game-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c28aff;
+    font-weight: bold;
+}
+
+.close-button {
+    background: #343a46;
+    color: white;
+}
+
+.close-button:hover {
+    background: #4a5262;
+}
+
+/* Conteneur de l'iframe */
+
+.game-container {
+    width: 100%;
+    height: 480px;
+    background: #08090d;
+    border: 1px solid #3b4050;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+#mini-game-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #08090d;
+}
+
+/* Boutons du mini-jeu */
+
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.success-button {
+    background: #238636;
+    color: white;
+}
+
+.success-button:hover {
+    background: #2ea043;
+}
+
+.failure-button {
+    background: #a83232;
+    color: white;
+}
+
+.failure-button:hover {
+    background: #c54141;
+}
+
+.game-controls button:disabled,
+.close-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#game-status {
+    min-height: 24px;
+    margin-top: 15px;
+    color: #c28aff;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;
+    background: #1c2029;
+    color: #888;
+    border-top: 1px solid #303642;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 800px) {
+
+    #filter-form {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    h1 {
-        font-size: 20px; /* Réduire le titre principal sur téléphone */
+    .catalogue {
+        grid-template-columns: 1fr;
     }
 
-    label {
-        font-size: 12px; /* Réduction de la taille des labels */
+    .game-container {
+        height: 400px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    header h1 {
+        font-size: 1.5rem;
     }
 
-    button {
-        font-size: 14px; /* Réduction de la taille du texte des boutons */
-        padding: 8px;
+    #filter-form {
+        grid-template-columns: 1fr;
     }
 
-    .details h2 {
-        font-size: 16px; /* Réduction de la taille du titre dans les détails */
+    .filter-section,
+    .details,
+    .monster-list-container,
+    .mini-game-section {
+        padding: 16px;
     }
 
-    .details p {
-        font-size: 12px; /* Réduction de la taille du texte des détails */
+    .mini-game-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .game-container {
+        height: 350px;
+    }
+
+    .game-controls {
+        flex-direction: column;
+    }
+
+    .game-controls button {
+        width: 100%;
     }
 }

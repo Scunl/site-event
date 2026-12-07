@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#151515">
     <title>Catalogue des Monstres</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,62 +13,123 @@
 <body>
     <header>
         <h1>Catalogue des Monstres</h1>
+        <p>Enquêtez, identifiez et neutralisez les entités.</p>
     </header>
 
     <main>
-        <div class="filter-section">
-            <h2>Filtrer par Caractéristiques</h2>
+        <section class="filter-section">
+            <h2>Filtrer par caractéristiques</h2>
+
             <form id="filter-form">
                 <label>
                     <input type="checkbox" name="caracteristique" value="Températures élevées">
                     Températures élevées
                 </label>
+
                 <label>
                     <input type="checkbox" name="caracteristique" value="Incendies spontanés">
                     Incendies spontanés
                 </label>
+
                 <label>
                     <input type="checkbox" name="caracteristique" value="EMF Niveau 5">
                     EMF Niveau 5
                 </label>
+
                 <label>
                     <input type="checkbox" name="caracteristique" value="Apparitions soudaines">
                     Apparitions soudaines
                 </label>
+
                 <label>
                     <input type="checkbox" name="caracteristique" value="Écriture fantomatique">
                     Écriture fantomatique
                 </label>
+
                 <label>
                     <input type="checkbox" name="caracteristique" value="Bruits d'os craquant">
                     Bruits d'os craquant
                 </label>
+
                 <label>
                     <input type="checkbox" name="caracteristique" value="Hurlements terrifiants">
                     Hurlements terrifiants
                 </label>
+
                 <label>
                     <input type="checkbox" name="caracteristique" value="Températures extrêmement basses">
                     Températures extrêmement basses
                 </label>
+
                 <label>
                     <input type="checkbox" name="caracteristique" value="Parle dans la radio">
                     Parle dans la radio
                 </label>
             </form>
-            <button id="apply-filters">Appliquer les Filtres</button>
-        </div>
 
-        <div class="catalogue">
-            <ul id="monstre-list">
-            </ul>
+            <button type="button" id="apply-filters">
+                Appliquer les filtres
+            </button>
+        </section>
 
-            <div class="details" id="details">
-                <h2>Informations sur le Monstre</h2>
-                <p>Sélectionnez un monstre pour voir les détails.</p>
+        <section class="catalogue">
+            <div class="monster-list-container">
+                <h2>Liste des monstres</h2>
+                <ul id="monstre-list"></ul>
             </div>
-        </div>
+
+            <div class="details" id="details" aria-live="polite">
+                <h2>Informations sur le monstre</h2>
+                <p>Sélectionnez un monstre pour voir ses détails.</p>
+            </div>
+        </section>
+
+        <!-- MINI-JEU FACULTATIF -->
+        <section id="mini-game-section" class="mini-game-section" hidden>
+
+            <div class="mini-game-header">
+                <div>
+                    <span class="game-label">MODULE INTERACTIF</span>
+                    <h2>Mini-jeu de hacking</h2>
+                    <p>
+                        Lancez le défi pour tenter de neutraliser
+                        l'entité sélectionnée.
+                    </p>
+                </div>
+
+                <button type="button" id="close-game" class="close-button">
+                    Fermer
+                </button>
+            </div>
+
+            <div class="game-container">
+                <iframe
+                    id="mini-game-frame"
+                    title="Mini-jeu de hacking"
+                    sandbox="allow-scripts allow-forms"
+                    referrerpolicy="no-referrer"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="game-controls">
+                <button type="button" id="game-success" class="success-button">
+                    J'ai réussi
+                </button>
+
+                <button type="button" id="game-failure" class="failure-button">
+                    J'ai échoué
+                </button>
+            </div>
+
+            <p id="game-status" role="status" aria-live="polite"></p>
+
+        </section>
     </main>
+
+    <footer>
+        <p>Catalogue des Monstres</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
